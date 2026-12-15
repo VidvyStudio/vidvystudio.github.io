@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Husminiatyrer – ditt hus som 3D-utskriven modell | Vidvy Studio</title>
+    <meta name="description" content="En 3D-utskriven modell av ditt hus med fasad, tak och trädgård i färg. Som minne, present eller gåva från mäklaren till köparen. Skriv adressen så får du ett pris.">
+    <link rel="canonical" href="https://vidvystudio.se/husminiatyrer.html">
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <meta property="og:site_name" content="Vidvy Studio">
+    <meta property="og:title" content="Husminiatyrer – ditt hus som 3D-utskriven modell | Vidvy Studio">
+    <meta property="og:url" content="https://vidvystudio.se/husminiatyrer.html">
+    <meta property="og:image" content="https://vidvystudio.se/husminiatyr-og.jpg">
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a class="logo" href="/">Vidvy Studio</a>
+            <ul class="nav-links">
+                <li><a href="/#tjanster">Tjänster</a></li>
+                <li><a href="/#priser">Priser</a></li>
+                <li><a href="/#arbeten">Arbeten</a></li>
+                <li><a href="/#om">Om</a></li>
+                <li><a href="/#kontakt">Kontakt</a></li>
+                <li class="nav-legal nav-legal-first"><a href="fragor.html">Frågor</a></li>
+                <li class="nav-legal"><a href="villkor.html">Villkor</a></li>
+                <li class="nav-legal"><a href="integritetspolicy.html">Integritet</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Husminiatyrer</div>
+            <h1>Ditt hus<br>i miniatyr</h1>
+            <p class="hero-description">
+                En 3D-utskriven modell av huset med fasad, tak och trädgård i färg. Ett minne av ett hem, en present eller en gåva till den som just har köpt huset.
+            </p>
+            <a href="#kontakt" class="hero-price">Fråga om ditt hus <span>→ Till formuläret</span></a>
+        </div>
+        <div class="hero-image is-model">
+            <img src="husminiatyr-hero.jpg" alt="Modell av kvarteret på Rosenlundsgatan 32 med grön och beige fasad, vita tak och gatunamnet på sockeln" width="2400" height="2000">
+            <span class="model-label">Datorbild av exempelmodellen</span>
+        </div>
+    </section>
+
+    <section id="exempel">
+        <div class="section-header fade-in">
+            <div class="section-eyebrow">Exempel</div>
+            <h2 class="section-title">Rosenlundsgatan 32 i miniatyr</h2>
+            <p class="section-description">Ett kvarter på Södermalm i skala 1:500, cirka 15 × 13 cm. Snurra på modellen och titta in på gården.</p>
+        </div>
+
+        <div class="model-viewer fade-in" id="model-viewer" data-model="husminiatyr-exempel.json" data-az="205" data-el="34">
+            <img class="model-poster" src="husminiatyr-3d-start.jpg" alt="Modellen av Rosenlundsgatan 32 sedd från gården, med gräsmattor, träd och lekplats" loading="lazy" width="2400" height="1350">
+            <canvas aria-label="Modellen av Rosenlundsgatan 32 i 3D. Dra för att snurra."></canvas>
+            <button type="button" class="model-start">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+                <span>Snurra modellen i 3D</span>
+            </button>
+            <p class="model-hint">Dra för att snurra</p>
+            <div class="model-tools" hidden>
+                <button type="button" data-zoom="in" aria-label="Zooma in">+</button>
+                <button type="button" data-zoom="out" aria-label="Zooma ut">−</button>
+                <button type="button" data-zoom="reset" class="is-text">Återställ</button>
+            </div>
+        </div>
+
+        <div class="model-shots">
+            <figure class="fade-in">
+                <img src="husminiatyr-sida.jpg" alt="Modellen sedd snett från sidan med beige och grön fasad" loading="lazy" width="1600" height="1200">
+                <figcaption>Fasaderna åt två gator</figcaption>
+            </figure>
+            <figure class="fade-in">
+                <img src="husminiatyr-detalj.jpg" alt="Närbild på modellens gröna fasad med fönster, karmar och portar" loading="lazy" width="1600" height="1200">
+                <figcaption>Fönster, karmar och portar</figcaption>
+            </figure>
+            <figure class="fade-in">
+                <img src="husminiatyr-topp.jpg" alt="Modellen rakt ovanifrån med gården, gräsmattor och träd" loading="lazy" width="1600" height="1200">
+                <figcaption>Gården med gräs och träd</figcaption>
+            </figure>
+        </div>
+        <p class="model-note fade-in">Bilderna och 3D-visningen visar modellen som den ser ut i datorn innan den skrivs ut.</p>
+    </section>
+
+    <section id="sa-gar-det-till" class="process-section">
+        <div class="section-header fade-in">
+            <div class="section-eyebrow" style="color: var(--green-bright);">Så går det till</div>
+            <h2 class="section-title" style="color: var(--white);">Från adress till modell</h2>
+        </div>
+
+        <div class="process-steps">
+            <div class="process-step fade-in">
+                <div class="step-number">01</div>
+                <h4>Du skriver adressen</h4>
+                <p>Fyll i formuläret längre ner med adressen och vad modellen ska vara till. Du får ett pris innan jag börjar.</p>
+            </div>
+
+            <div class="process-step fade-in">
+                <div class="step-number">02</div>
+                <h4>Jag bygger modellen</h4>
+                <p>Huset ritas upp i 3D med fasad, fönster, tak och tomt. Innan modellen skrivs ut får du se hur den blir.</p>
+            </div>
+
+            <div class="process-step fade-in">
+                <div class="step-number">03</div>
+                <h4>Modellen skrivs ut</h4>
+                <p>Den skrivs ut i flera färger och blir som mest cirka 18 × 18 cm. Hur du får den bestämmer vi i offerten.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="paket" class="pricing-section">
+        <div class="section-header fade-in">
+            <div class="section-eyebrow">Paket</div>
+            <h2 class="section-title">Tre sätt att beställa</h2>
+        </div>
+        <div class="package-grid">
+            <article class="package-card fade-in">
+                <span class="permit-tag">Från bilder</span>
+                <h3>Bas</h3>
+                <p>Jag bygger modellen från kartor och bilder av huset. Har du egna bilder blir den ännu mer lik.</p>
+                <ul class="service-features">
+                    <li>Villa, radhus, sommarstuga eller flerbostadshus</li>
+                    <li>Fasad, tak och tomt i färg</li>
+                    <li>Adressen eller ett namn på sockeln</li>
+                </ul>
+            </article>
+            <article class="package-card fade-in">
+                <span class="permit-tag">Med drönare</span>
+                <h3>Premium</h3>
+                <p>Jag flyger runt huset med drönare och får med taket, balkongerna och baksidan. Sockeln blir en karta över kvarteret.</p>
+                <ul class="service-features">
+                    <li>Flest detaljer</li>
+                    <li>Kvarteret runt huset på sockeln</li>
+                    <li>Flygningen bokas efter väderprognosen</li>
+                </ul>
+            </article>
+            <article class="package-card fade-in">
+                <span class="permit-tag">För mäklare</span>
+                <h3>Mäklarpaket</h3>
+                <p>Drönarfilm och flygfoto till annonsen, och en modell av huset som du ger köparen när affären är klar.</p>
+                <ul class="service-features">
+                    <li>Film och bilder till annonsen</li>
+                    <li>Husmodell som gåva vid tillträdet</li>
+                    <li>Offert för ett eller flera objekt</li>
+                </ul>
+                <a class="service-link" href="maklare.html">Mer om flygfoto för mäklare</a>
+            </article>
+        </div>
+        <p class="pricing-note fade-in">Du får ett pris i offerten när jag vet vilket hus det gäller. Ingen moms tillkommer på priset.</p>
+    </section>
+
+    <section id="kontakt" class="contact-section">
+        <div class="contact-content">
+            <h2 class="section-title">Vill du ha ditt hus i miniatyr?</h2>
+            <p class="section-description">
+                Skriv adressen och vad modellen ska vara till, så återkommer jag med pris.
+                Jag svarar vanligtvis inom ett par timmar.
+            </p>
+
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <h4>E-post</h4>
+                    <a href="mailto:kontakt@vidvystudio.se">kontakt@vidvystudio.se</a>
+                </div>
+                <div class="contact-method">
+                    <h4>Plats</h4>
+                    <a>Södermalm, Stockholm</a>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <h3>Skicka en förfrågan</h3>
+                <input type="hidden" name="access_key" value="bc8ef6cd-d827-45f1-a691-2eb28f411efa">
+                <input type="hidden" name="subject" value="Förfrågan om husminiatyr via vidvystudio.se">
+                <input type="hidden" name="from_name" value="Vidvy Studio hemsida">
+                <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="cf-name">Namn</label>
+                        <input type="text" id="cf-name" name="name" autocomplete="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="cf-email">E-post</label>
+                        <input type="email" id="cf-email" name="email" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="cf-address">Husets adress</label>
+                    <input type="text" id="cf-address" name="adress" autocomplete="off" placeholder="T.ex. Storgatan 1, Älvsjö" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="cf-package">Paket<span class="form-optional">(frivilligt)</span></label>
+                        <select id="cf-package" name="paket">
+                            <option value="">Välj</option>
+                            <option>Bas</option>
+                            <option>Premium (med drönare)</option>
+                            <option>Mäklarpaket</option>
+                            <option>Vet inte än</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="cf-when">Behövs senast<span class="form-optional">(frivilligt)</span></label>
+                        <input type="text" id="cf-when" name="behovs_senast" placeholder="T.ex. 20 mars">
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="cf-message">Meddelande<span class="form-optional">(frivilligt)</span></label>
+                    <textarea id="cf-message" name="message" placeholder="T.ex. present till mina föräldrar, huset är gult med vita knutar"></textarea>
+                </div>
+                <p class="form-hint">Har du bilder på huset kan du skicka dem när jag har svarat.</p>
+                <button type="submit" class="cta-button">Skicka</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">Vidvy Studio</div>
+        <p>Drönarfilm &amp; flygfoto i Stockholm</p>
+        <ul class="footer-social">
+            <li><a href="https://www.instagram.com/vidvystudio/" rel="noopener" aria-label="Vidvy Studio på Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@vidvystudio" rel="noopener" aria-label="Vidvy Studio på TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+        </ul>
+        <div class="footer-info">
+            <p><span>Enskild firma som drivs av Arvid E. Lindelöf</span> · <span>Rosenlundsgatan 32D, 118 53 Stockholm</span> · <a href="mailto:kontakt@vidvystudio.se">kontakt@vidvystudio.se</a></p>
+            <p><span>Godkänd för F-skatt</span> · <span>Inte momsregistrerad,</span> <span>ingen moms tillkommer på priserna</span></p>
+        </div>
+        <ul class="footer-links">
+            <li><a href="husminiatyrer.html">Husminiatyrer</a></li>
+            <li><a href="fragor.html">Vanliga frågor</a></li>
+            <li><a href="integritetspolicy.html">Integritetspolicy</a></li>
+            <li><a href="villkor.html">Villkor</a></li>
+        </ul>
+        <p>© 2026 Vidvy Studio</p>
+    </footer>
+
+    <script src="husminiatyr-3d.js"></script>
+    <script>
+        // Scroll animations
+        (function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        })();
+    </script>
+    <script>
+        // Förfrågan (Web3Forms)
+        (function () {
+            var form = document.getElementById('contact-form');
+            if (!form) return;
+            var status = document.getElementById('form-status');
+            var button = form.querySelector('button[type="submit"]');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                button.disabled = true;
+                status.textContent = 'Skickar...';
+                var firstName = form.elements.namedItem('name').value.trim().split(/\s+/)[0];
+                var email = form.elements.namedItem('email').value.trim();
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.success) {
+                        form.reset();
+                        status.textContent = (firstName ? 'Tack, ' + firstName + '!' : 'Tack!') +
+                            ' Jag har fått din förfrågan och svarar till ' + email +
+                            ', oftast inom ett par timmar.';
+                    } else {
+                        status.textContent = 'Något gick fel. Mejla gärna direkt till kontakt@vidvystudio.se.';
+                    }
+                })
+                .catch(function () {
+                    status.textContent = 'Något gick fel. Mejla gärna direkt till kontakt@vidvystudio.se.';
+                })
+                .then(function () { button.disabled = false; });
+            });
+        })();
+    </script>
+</body>
+</html>
