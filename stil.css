@@ -1619,14 +1619,17 @@ a.logo {
 }
 
 /* Husminiatyrer */
-.hero-image.is-model,
+.hero-image.is-model {
+    background: #C9A57A;
+}
+
 .model-viewer,
 .model-shots img {
-    background: #F0F2EE;
+    background: #DDDEDB;
 }
 
 .hero-image.is-model img {
-    object-fit: contain;
+    object-fit: cover;
     opacity: 1;
 }
 
@@ -1636,13 +1639,16 @@ a.logo {
 
 .model-label {
     position: absolute;
-    left: 1.5rem;
+    left: 1.25rem;
     bottom: 1.25rem;
-    font-size: 0.75rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 2px;
+    background: rgba(250, 250, 250, 0.85);
+    font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gray-light);
+    color: var(--gray);
 }
 
 .model-viewer {
