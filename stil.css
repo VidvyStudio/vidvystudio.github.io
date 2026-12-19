@@ -1818,6 +1818,16 @@ a.logo {
     font-size: 0.95rem;
 }
 
+.model-more {
+    max-width: 1400px;
+    margin: 3.5rem auto 0;
+    font-size: 1.35rem;
+}
+
+.model-shots.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .model-note {
     max-width: 1400px;
     margin: 2rem auto 0;
@@ -1898,7 +1908,8 @@ a.logo {
         object-fit: contain;
     }
 
-    .model-shots {
+    .model-shots,
+    .model-shots.is-two {
         grid-template-columns: 1fr;
     }
 
