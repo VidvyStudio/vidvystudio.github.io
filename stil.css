@@ -1904,8 +1904,54 @@ a.logo {
     color: rgba(255, 255, 255, 0.75);
 }
 
+.broker-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+}
+
+.broker-text .section-title,
+.broker-text .section-description {
+    text-align: left;
+    margin-left: 0;
+}
+
+.broker-text .service-features {
+    margin: 2rem 0 1.5rem;
+}
+
+.broker-steps {
+    color: var(--gray-light);
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+}
+
+.broker-text .service-link {
+    margin-right: 2rem;
+}
+
+.broker-image {
+    margin: 0;
+}
+
+.broker-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #DDDEDB;
+}
+
 @media (max-width: 1000px) {
     .package-grid {
+    .broker-grid {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+        gap: 2.5rem;
+    }
+
         grid-template-columns: 1fr;
         max-width: 640px;
     }

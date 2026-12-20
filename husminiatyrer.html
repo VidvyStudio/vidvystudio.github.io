@@ -167,10 +167,33 @@
                     <li>Husmodell som gåva vid tillträdet</li>
                     <li>Offert för ett eller flera objekt</li>
                 </ul>
-                <a class="service-link" href="maklare.html">Mer om flygfoto för mäklare</a>
+                <a class="service-link" href="#maklarpaket" data-visa="maklarpaket" aria-controls="maklarpaket" aria-expanded="false">Mer om Mäklarpaketet</a>
             </article>
         </div>
         <p class="pricing-note fade-in">Det exakta priset får du i offerten när jag vet vilket hus det gäller. Mäklarpaketet sätter jag pris på per uppdrag. Ingen moms tillkommer på priserna.</p>
+    </section>
+
+    <section id="maklarpaket" class="broker-section" hidden>
+        <div class="broker-grid">
+            <div class="broker-text fade-in">
+                <div class="section-eyebrow">För mäklare</div>
+                <h2 class="section-title">Mäklarpaketet</h2>
+                <p class="section-description">En present till köparen som de faktiskt sparar. Jag flyger över objektet till annonsen och använder samma flygning när jag bygger modellen, så den får med taket, baksidan och tomten.</p>
+                <ul class="service-features">
+                    <li>Flygfoto och drönarfilm till annonsen</li>
+                    <li>En husmodell i flera färger, klar till tillträdet</li>
+                    <li>Adressen eller er logga på sockeln</li>
+                    <li>En flygning för både annons och modell</li>
+                    <li>Offert per objekt, eller för flera objekt åt gången</li>
+                </ul>
+                <p class="broker-steps">Du bokar flygningen när objektet ska ut. När affären är klar säger du till, så skriver jag ut modellen och lämnar den till dig före tillträdet.</p>
+                <a class="service-link" href="#kontakt">Begär offert</a>
+                <a class="service-link" href="maklare.html">Flygfoto och film för mäklare</a>
+            </div>
+            <figure class="broker-image fade-in">
+                <img src="husminiatyr-exempel-stadshus.jpg" alt="Modell av ett beige lägenhetshus med rött tak på ett ekbord" loading="lazy" width="1600" height="1200">
+            </figure>
+        </div>
     </section>
 
     <section id="kontakt" class="contact-section">
@@ -306,6 +329,25 @@
                 })
                 .then(function () { button.disabled = false; });
             });
+        })();
+    </script>
+    <script>
+        (function () {
+            var sec = document.getElementById('maklarpaket');
+            var knapp = document.querySelector('[data-visa="maklarpaket"]');
+            if (!sec || !knapp) return;
+            function visa(scrolla) {
+                sec.hidden = false;
+                knapp.setAttribute('aria-expanded', 'true');
+                sec.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+                if (scrolla) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            knapp.addEventListener('click', function (e) {
+                e.preventDefault();
+                visa(true);
+                history.replaceState(null, '', '#maklarpaket');
+            });
+            if (location.hash === '#maklarpaket') visa(true);
         })();
     </script>
 </body>
