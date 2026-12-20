@@ -293,8 +293,15 @@ section {
     max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+@media (max-width: 1300px) and (min-width: 1001px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 1000px;
+    }
 }
 
 .service-card {
@@ -1902,6 +1909,25 @@ a.logo {
     margin: -0.4rem 0 0;
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.75);
+}
+
+.process-note {
+    max-width: 1400px;
+    margin: 3.5rem auto 0;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.process-note h4 {
+    color: var(--white);
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+}
+
+.process-note p {
+    max-width: 52rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
 }
 
 .broker-grid {
