@@ -49,6 +49,17 @@
     <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="stil.css">
+    <script>
+        // Rörelse slås på direkt så att inget blinkar till innan rorelse.js har laddats
+        if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('rorelse');
+            setTimeout(function () {
+                if (window.vidvyRorelse) return;
+                document.documentElement.classList.remove('rorelse');
+                document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
+            }, 4000);
+        }
+    </script>
 </head>
 <body>
     <nav>
@@ -70,7 +81,7 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-eyebrow">Prisvärd drönarfilm i Stockholm</div>
-            <h1>Kreativ produktion<br>från nya perspektiv</h1>
+            <h1><span class="rad"><span>Kreativ produktion</span></span><br><span class="rad"><span>från nya perspektiv</span></span></h1>
             <p class="hero-description">
                 Drönarfilm, flygfoto och videoredigering för företag och organisationer – till priser som passar även en liten budget.
             </p>
@@ -657,24 +668,6 @@
             });
         })();
 
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
         // Fade in the hero video once it is actually playing
         const heroVideo = document.querySelector('.hero-video');
         if (heroVideo) {
@@ -785,6 +778,7 @@
             });
         })();
     </script>
+    <script src="rorelse.js" defer></script>
     <script src="spelare.js" defer></script>
 </body>
 </html>
