@@ -1889,6 +1889,11 @@ a.logo {
     margin-top: auto;
 }
 
+.package-card .price {
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
 #paket .pricing-note {
     max-width: 1400px;
 }
