@@ -103,7 +103,7 @@
             var r = flyg.getBoundingClientRect();
             var span = flyg.offsetHeight - window.innerHeight;
             var p = Math.max(0, Math.min(1, -r.top / (span || 1)));
-            var t = Math.max(0, Math.min(1, (p - 0.1) / 0.65));
+            var t = Math.max(0, Math.min(1, (p - 0.08) / 0.72));
             var s = Math.exp(Math.pow(t, 2.2) * Math.log(maxScale));
             fSvg.style.transform = 'scale(' + s.toFixed(3) + ')';
             fSvg.style.opacity = t >= 0.97 ? '0' : '1';
