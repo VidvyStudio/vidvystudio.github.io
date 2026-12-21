@@ -81,7 +81,7 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-eyebrow">Prisvärd drönarfilm i Stockholm</div>
-            <h1><span class="rad"><span>Kreativ produktion</span></span><br><span class="rad"><span>från nya perspektiv</span></span></h1>
+            <h1><span class="ord" style="--i:0">Kreativ</span> <span class="ord" style="--i:1">produktion</span><br><span class="ord" style="--i:2">från</span> <span class="ord" style="--i:3">nya</span> <span class="ord" style="--i:4">perspektiv</span></h1>
             <p class="hero-description">
                 Drönarfilm, flygfoto och videoredigering för företag och organisationer – till priser som passar även en liten budget.
             </p>
@@ -223,6 +223,24 @@
             </div>
         </div>
         <p class="pricing-note fade-in">Ingen moms tillkommer på priserna. Hur bokning, betalning och leverans går till står i mina <a href="villkor.html">villkor</a>.</p>
+    </section>
+
+    <section class="flyg" aria-label="Från ovan">
+        <div class="flyg-sticky">
+            <video class="flyg-video" autoplay muted loop playsinline preload="metadata" poster="fran-ovan-loop-poster.jpg" aria-hidden="true">
+                <source src="fran-ovan-loop.mp4" type="video/mp4">
+            </video>
+            <svg class="flyg-mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                    <mask id="flyg-hal" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="41600" height="40900">
+                        <rect x="-20000" y="-20000" width="41600" height="40900" fill="#fff"/>
+                        <text class="flyg-ord" x="800" y="520" text-anchor="middle" fill="#000">FRÅN OVAN</text>
+                    </mask>
+                </defs>
+                <rect x="-20000" y="-20000" width="41600" height="40900" fill="#173826" mask="url(#flyg-hal)"/>
+            </svg>
+            <p class="flyg-under">Drönarfilm och flygfoto i Stockholm</p>
+        </div>
     </section>
 
     <section id="arbeten" class="portfolio-section">

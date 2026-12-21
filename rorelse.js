@@ -69,6 +69,54 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+
+    /* ---------- "Från ovan": in genom O:et när man scrollar ---------- */
+    var flyg = document.querySelector('.flyg');
+    if (flyg) {
+        var fSvg = flyg.querySelector('.flyg-mask');
+        var fText = flyg.querySelector('.flyg-ord');
+        var fVideo = flyg.querySelector('.flyg-video');
+        var fUnder = flyg.querySelector('.flyg-under');
+        var origin = null;
+        var maxScale = 90;
+
+        function measure() {
+            fSvg.style.transform = 'none';
+            // Mät O:et på en osynlig kopia, text inuti en mask mäts inte alltid
+            var probe = fText.cloneNode(true);
+            probe.setAttribute('fill-opacity', '0');
+            fSvg.appendChild(probe);
+            var idx = probe.textContent.indexOf('O');
+            var box = probe.getExtentOfChar(idx);
+            fSvg.removeChild(probe);
+            var pt = fSvg.createSVGPoint();
+            pt.x = box.x + box.width * 0.12;   // i O:ets vänstra kant, där filmen syns
+            pt.y = box.y + box.height * 0.53;
+            var scr = pt.matrixTransform(fSvg.getScreenCTM());
+            var r = fSvg.getBoundingClientRect();
+            origin = (scr.x - r.left) + 'px ' + (scr.y - r.top) + 'px';
+            fSvg.style.transformOrigin = origin;
+        }
+
+        function drawFlyg() {
+            if (!origin) return;
+            var r = flyg.getBoundingClientRect();
+            var span = flyg.offsetHeight - window.innerHeight;
+            var p = Math.max(0, Math.min(1, -r.top / (span || 1)));
+            var t = Math.max(0, Math.min(1, (p - 0.1) / 0.65));
+            var s = Math.exp(Math.pow(t, 2.2) * Math.log(maxScale));
+            fSvg.style.transform = 'scale(' + s.toFixed(3) + ')';
+            fSvg.style.opacity = t >= 0.97 ? '0' : '1';
+            fUnder.style.opacity = Math.max(0, 1 - t * 6).toFixed(3);
+            fVideo.style.transform = 'scale(' + (1.18 - 0.18 * ease(t)).toFixed(4) + ')';
+        }
+
+        var fontReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        fontReady.then(function () { measure(); drawFlyg(); });
+        window.addEventListener('resize', function () { measure(); drawFlyg(); });
+        window.addEventListener('scroll', function () { requestAnimationFrame(drawFlyg); }, { passive: true });
+    }
+
     /* ---------- In-toningar: det som kommer in samtidigt tonar in i tur och ordning ---------- */
     document.querySelectorAll('.portfolio-item').forEach(function (el) { el.classList.add('fade-in', 'r-bild'); });
     document.querySelectorAll('.showreel').forEach(function (el) { el.classList.add('r-bild'); });
