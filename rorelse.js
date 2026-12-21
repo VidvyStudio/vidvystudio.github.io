@@ -111,6 +111,14 @@
             fVideo.style.transform = 'scale(' + (1.18 - 0.18 * ease(t)).toFixed(4) + ')';
         }
 
+        // Filmen laddas och spelas först när man närmar sig delen
+        new IntersectionObserver(function (en) {
+            en.forEach(function (e) {
+                if (e.isIntersecting) { fVideo.preload = 'auto'; var pr = fVideo.play(); if (pr && pr.catch) pr.catch(function () {}); }
+                else fVideo.pause();
+            });
+        }, { rootMargin: '100% 0px' }).observe(flyg);
+
         var fontReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
         fontReady.then(function () { measure(); drawFlyg(); });
         window.addEventListener('resize', function () { measure(); drawFlyg(); });
