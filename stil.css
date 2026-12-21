@@ -1754,7 +1754,7 @@ html.rorelse .portfolio-item.r-bild.visible:hover img {
     overflow: hidden;
 }
 
-.flyg-video {
+.flyg-bild {
     position: absolute;
     inset: 0;
     width: 100%;
