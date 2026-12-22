@@ -1835,6 +1835,14 @@ a.logo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.model-shots .is-wide {
+    grid-column: 1 / -1;
+}
+
+.model-shots .is-wide img {
+    aspect-ratio: 16 / 9;
+}
+
 .model-note {
     max-width: 1400px;
     margin: 2rem auto 0;
@@ -1899,6 +1907,10 @@ a.logo {
 .package-card .price {
     margin-top: auto;
     margin-bottom: 0;
+}
+
+.package-card .service-link + .price {
+    margin-top: 1.5rem;
 }
 
 #paket .pricing-note {
