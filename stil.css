@@ -1637,6 +1637,7 @@ a.logo {
 
 .hero-image.is-model img {
     object-fit: cover;
+    object-position: 66% 50%;
     opacity: 1;
 }
 
