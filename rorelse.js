@@ -1,9 +1,90 @@
-/* Sparsam rörelse på startsidan: startbilden, in-toningar i tur och ordning,
-   priser som räknas upp och en linje genom processen.
-   Allt hoppas över om besökaren har valt minskad rörelse i sitt system. */
+/* Rörelse på startsidan: namnet som krymper in i menyn, startbilden, in-toningar
+   i tur och ordning, priser som räknas upp och en linje genom processen.
+   Rutorna med film och före/efter-reglaget fungerar alltid; resten hoppas över
+   om besökaren har valt minskad rörelse i sitt system. */
 (function () {
     var root = document.documentElement;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+
+    /* ---------- Var jag filmar: rutorna spelar film när man pekar på dem ---------- */
+    var kanPeka = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var rutor = document.querySelectorAll('.ruta');
+    function spela(ruta, pa) {
+        var v = ruta.querySelector('video');
+        if (!v) return;
+        if (pa) {
+            if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+            ruta.classList.add('spelar');
+            var lofte = v.play();
+            if (lofte && lofte.catch) lofte.catch(function () {});
+        } else {
+            ruta.classList.remove('spelar');
+            v.pause();
+        }
+    }
+    rutor.forEach(function (ruta) {
+        if (kanPeka) {
+            ruta.addEventListener('mouseenter', function () { spela(ruta, true); });
+            ruta.addEventListener('mouseleave', function () { spela(ruta, false); });
+        }
+    });
+    // Telefoner och surfplattor kan inte peka: där spelar rutan när den syns ordentligt
+    if (!kanPeka && !reduce && 'IntersectionObserver' in window) {
+        var rutObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { spela(e.target, e.intersectionRatio >= 0.6); });
+        }, { threshold: [0, 0.6] });
+        rutor.forEach(function (ruta) { rutObs.observe(ruta); });
+    }
+
+    /* ---------- Efterarbete: dra linjen mellan originalet och den färdiga bilden ---------- */
+    var fe = document.querySelector('.fore-efter');
+    var feSvep = null;
+    if (fe) {
+        var reglage = fe.querySelector('.fe-reglage');
+        var satt = function (x) {
+            x = clamp(x);
+            fe.style.setProperty('--x', (x * 100).toFixed(2) + '%');
+            if (reglage) reglage.value = Math.round(x * 100);
+        };
+        var franPekare = function (e) {
+            var r = fe.getBoundingClientRect();
+            satt((e.clientX - r.left) / r.width);
+        };
+        var drar = false;
+        fe.addEventListener('pointerdown', function (e) {
+            drar = true;
+            if (feSvep) feSvep.stopp();
+            franPekare(e);
+            if (fe.setPointerCapture) { try { fe.setPointerCapture(e.pointerId); } catch (err) {} }
+        });
+        fe.addEventListener('pointermove', function (e) { if (drar) franPekare(e); });
+        fe.addEventListener('pointerup', function () { drar = false; });
+        fe.addEventListener('pointercancel', function () { drar = false; });
+        if (reglage) {
+            reglage.addEventListener('input', function () {
+                if (feSvep) feSvep.stopp();
+                satt(reglage.value / 100);
+            });
+        }
+        feSvep = {
+            stoppad: false,
+            stopp: function () { this.stoppad = true; },
+            // Linjen glider en gång åt vardera hållet när bilden syns, så att man ser att den går att dra
+            kor: function () {
+                var self = this;
+                var t0 = performance.now();
+                var dur = 2200;
+                (function steg(now) {
+                    if (self.stoppad) return;
+                    var t = Math.min(1, (now - t0) / dur);
+                    satt(0.5 + Math.sin(t * Math.PI * 2) * 0.16 * (1 - t * 0.35));
+                    if (t < 1) requestAnimationFrame(steg); else satt(0.5);
+                })(t0);
+            }
+        };
+    }
 
     // Utan rörelse: visa allt direkt, precis som förut
     if (reduce || !('IntersectionObserver' in window)) {
@@ -41,7 +122,60 @@
     function loop(now) {
         if (drawHero(now)) requestAnimationFrame(loop);
     }
-    requestAnimationFrame(loop);
+    var heroIgang = false;
+    function startaHero() {
+        if (heroIgang) return;
+        heroIgang = true;
+        root.classList.add('hero-igang');
+        start = performance.now();
+        requestAnimationFrame(loop);
+    }
+
+    /* ---------- Stort namn som krymper in i menyns logga när man scrollar ---------- */
+    var namnSek = document.querySelector('.namn-sektion');
+    var namn = namnSek ? namnSek.querySelector('.stort-namn') : null;
+    var navEl = document.querySelector('nav');
+    var navLogo = navEl ? navEl.querySelector('.logo') : null;
+    var heroSek = document.querySelector('.hero');
+    var ritaNamn = function () {};
+    if (namn && navLogo && heroSek) {
+        root.classList.add('har-namn');
+        var namnUnder = namnSek.querySelector('.namn-under');
+        ritaNamn = function () {
+            var vh = window.innerHeight;
+            var span = Math.max(1, namnSek.offsetHeight - vh);
+            var t = ease(clamp(window.scrollY / (span * 0.85)));
+            var lr = navLogo.getBoundingClientRect();
+            var nw = namn.offsetWidth, nh = namn.offsetHeight;
+            var s1 = lr.height / nh * 1.05;
+            var x0 = (window.innerWidth - nw) / 2, y0 = (vh - nh) / 2;
+            var x1 = lr.left, y1 = lr.top - nh * s1 * 0.04;
+            var sk = 1 + (s1 - 1) * t;
+            namn.style.position = t >= 1 ? 'fixed' : 'absolute';
+            namn.style.zIndex = '1001';
+            namn.style.transform = 'translate(' + (x0 + (x1 - x0) * t).toFixed(1) + 'px,' + (y0 + (y1 - y0) * t).toFixed(1) + 'px) scale(' + sk.toFixed(4) + ')';
+            namn.classList.add('klar');
+            if (namnUnder) namnUnder.style.opacity = (1 - clamp(t * 3)).toFixed(3);
+            navEl.classList.toggle('syns', t > 0.6);
+        };
+        var namnRitas = false;
+        window.addEventListener('scroll', function () {
+            if (namnRitas) return;
+            namnRitas = true;
+            requestAnimationFrame(function () { namnRitas = false; ritaNamn(); });
+        }, { passive: true });
+        window.addEventListener('resize', ritaNamn);
+        navEl.addEventListener('transitionend', ritaNamn);
+        (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ritaNamn);
+        ritaNamn();
+        // Startbilden börjar när den kommer in i bild
+        var heroObs = new IntersectionObserver(function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) { startaHero(); heroObs.disconnect(); }
+        }, { threshold: 0.25 });
+        heroObs.observe(heroSek);
+    } else {
+        startaHero();
+    }
 
     /* ---------- Tunn grön linje i menyn som visar hur långt ner man har scrollat ---------- */
     var nav = document.querySelector('nav');
@@ -58,7 +192,7 @@
         ticking = true;
         requestAnimationFrame(function (now) {
             ticking = false;
-            if (performance.now() - start >= settle) drawHero(now);
+            if (heroIgang && performance.now() - start >= settle) drawHero(now);
             if (bar) {
                 var max = document.documentElement.scrollHeight - window.innerHeight;
                 bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0).toFixed(4) + ')';
@@ -173,6 +307,7 @@
             el.style.setProperty('--d', delay + 'ms');
             el.classList.add('visible');
             io.unobserve(el);
+            if (el === fe && feSvep) setTimeout(function () { feSvep.kor(); }, 700);
             var price = el.querySelector && el.querySelector('.price');
             if (price) setTimeout(function () { countUp(price); }, delay + 150);
         });

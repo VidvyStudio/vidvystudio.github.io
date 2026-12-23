@@ -78,6 +78,13 @@
         </div>
     </nav>
 
+    <div class="namn-sektion" aria-hidden="true">
+        <div class="namn-sticky">
+            <div class="stort-namn">Vidvy Studio</div>
+            <p class="namn-under">Drönarfilm och flygfoto i Stockholm</p>
+        </div>
+    </div>
+
     <section class="hero">
         <div class="hero-content">
             <div class="hero-eyebrow">Prisvärd drönarfilm i Stockholm</div>
@@ -195,6 +202,30 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section class="platser" aria-labelledby="platser-rubrik">
+        <div class="section-header fade-in">
+            <div class="section-eyebrow">Var jag filmar</div>
+            <h2 class="section-title" id="platser-rubrik">Stad, skärgård och land</h2>
+        </div>
+        <div class="rutor">
+            <figure class="ruta fade-in">
+                <img src="ruta-stad.jpg" alt="Soluppgång över Södermalm, filmat med drönare" width="810" height="1080" loading="lazy">
+                <video muted loop playsinline preload="none" aria-hidden="true"><source src="ruta-stad.mp4" type="video/mp4"></video>
+                <figcaption class="ruta-text"><h3>Stad</h3><span>Fastigheter, kontor och kvarter</span></figcaption>
+            </figure>
+            <figure class="ruta fade-in">
+                <img src="ruta-skargard.jpg" alt="Vaxholms fästning med färjan och hamnen i kvällsljus" width="810" height="1080" loading="lazy">
+                <video muted loop playsinline preload="none" aria-hidden="true"><source src="ruta-skargard.mp4" type="video/mp4"></video>
+                <figcaption class="ruta-text"><h3>Skärgård</h3><span>Båtar, bryggor och öar</span></figcaption>
+            </figure>
+            <figure class="ruta fade-in">
+                <img src="ruta-land.jpg" alt="Väg mellan sädesfält och skog, filmat från luften" width="810" height="1080" loading="lazy">
+                <video muted loop playsinline preload="none" aria-hidden="true"><source src="ruta-land.mp4" type="video/mp4"></video>
+                <figcaption class="ruta-text"><h3>Land</h3><span>Gårdar, fält och vägar</span></figcaption>
+            </figure>
         </div>
     </section>
 
@@ -440,6 +471,22 @@
         </div>
         <div class="portfolio-more">
             <button type="button" id="portfolio-more">Visa fler bilder <span>(31)</span></button>
+        </div>
+    </section>
+
+    <section class="efterarbete" aria-labelledby="efterarbete-rubrik">
+        <div class="section-header fade-in">
+            <div class="section-eyebrow">Efterarbete</div>
+            <h2 class="section-title" id="efterarbete-rubrik">Från rå inspelning till färdig bild</h2>
+        </div>
+        <div class="fore-efter fade-in">
+            <img src="efterarbete-fore.jpg" alt="Originalet direkt från drönaren: grått och platt" width="1920" height="1080" loading="lazy" draggable="false">
+            <img class="efter" src="efterarbete-efter.jpg" alt="Färdig bild: soluppgång med dimma över Södermalm" width="1920" height="1080" loading="lazy" draggable="false">
+            <span class="fe-tagg fe-v" aria-hidden="true">Original</span>
+            <span class="fe-tagg fe-h" aria-hidden="true">Färdig</span>
+            <div class="fe-linje" aria-hidden="true"></div>
+            <div class="fe-knapp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6"/><path d="m15 6 6 6-6 6"/></svg></div>
+            <input class="fe-reglage" type="range" min="0" max="100" value="50" step="1" aria-label="Jämför originalet med den färdiga bilden">
         </div>
     </section>
 

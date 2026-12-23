@@ -1911,3 +1911,276 @@ html.rorelse .process-steps.r-linje .process-step:nth-child(4) .step-number { tr
         transform: scale(1);
     }
 }
+
+/* ------------------------------------------------------------------
+   Var jag filmar: tre rutor som spelar film när man pekar på dem
+   ------------------------------------------------------------------ */
+.platser {
+    padding-top: 2rem;
+}
+
+.rutor {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.ruta {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #0a0a0a;
+    border-radius: 2px;
+}
+
+.ruta img,
+.ruta video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ruta video {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.ruta.spelar video {
+    opacity: 1;
+}
+
+.ruta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+}
+
+.ruta-text {
+    position: absolute;
+    left: 1.75rem;
+    bottom: 1.5rem;
+    z-index: 1;
+    color: #fff;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ruta.spelar .ruta-text {
+    transform: translateY(-6px);
+}
+
+.ruta-text h3 {
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.ruta-text span {
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+    .rutor {
+        grid-template-columns: 1fr;
+    }
+
+    .ruta {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Efterarbete: före och efter med ett reglage
+   ------------------------------------------------------------------ */
+.efterarbete {
+    background: var(--accent);
+}
+
+.fore-efter {
+    --x: 50%;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 2px;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    background: #0a0a0a;
+}
+
+.fore-efter img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.fore-efter .efter {
+    clip-path: inset(0 0 0 var(--x));
+}
+
+.fe-linje {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    pointer-events: none;
+}
+
+.fe-knapp {
+    position: absolute;
+    top: 50%;
+    left: var(--x);
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--green);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.fe-knapp svg {
+    width: 22px;
+    height: 22px;
+}
+
+.fe-tagg {
+    position: absolute;
+    top: 1.25rem;
+    padding: 0.45rem 0.8rem;
+    background: rgba(10, 10, 10, 0.6);
+    color: #fff;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.fe-v { left: 1.25rem; }
+.fe-h { right: 1.25rem; }
+
+/* Reglaget syns inte men går att använda med tangentbordet */
+.fe-reglage {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fore-efter:focus-within .fe-knapp {
+    outline: 3px solid var(--green-bright);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .fe-tagg {
+        top: 0.75rem;
+        font-size: 0.7rem;
+    }
+    .fe-v { left: 0.75rem; }
+    .fe-h { right: 0.75rem; }
+}
+
+/* ------------------------------------------------------------------
+   Stort namn som krymper in i menyn (bara med rörelse påslagen)
+   ------------------------------------------------------------------ */
+.namn-sektion {
+    display: none;
+}
+
+/* Sektionen är en skärm plus scrollsträckan fram till menyn. Startbilden dras upp
+   så att den glider in under namnet medan det krymper, utan tom yta emellan. */
+html.rorelse .namn-sektion {
+    display: block;
+    position: relative;
+    height: calc(200vh - 80px);
+    height: calc(200svh - 80px);
+}
+
+html.rorelse.har-namn .hero {
+    margin-top: calc(80px - 100vh);
+    margin-top: calc(80px - 100svh);
+}
+
+.namn-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stort-namn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    font-size: 13vw;
+    white-space: nowrap;
+    transform-origin: 0 0;
+    will-change: transform;
+    opacity: 0;
+}
+
+.stort-namn.klar {
+    opacity: 1;
+}
+
+.namn-under {
+    position: absolute;
+    bottom: 10vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--gray-light);
+    font-size: 1.05rem;
+}
+
+html.rorelse.har-namn nav {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, padding 0.4s var(--ease-ut), background 0.4s ease;
+}
+
+html.rorelse.har-namn nav.syns {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+html.rorelse.har-namn nav .logo {
+    visibility: hidden;
+}
+
+/* Startbilden väntar med sin animation tills man har scrollat fram till den */
+html.rorelse.har-namn:not(.hero-igang) .hero,
+html.rorelse.har-namn:not(.hero-igang) .hero * {
+    animation-play-state: paused !important;
+}
