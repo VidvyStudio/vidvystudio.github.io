@@ -976,6 +976,10 @@ footer a:hover {
     margin: 1.5rem 0;
 }
 
+.footer-sidor + .footer-links {
+    margin-top: -0.75rem;
+}
+
 /* Hero price link */
 .hero-price {
     display: inline-flex;
@@ -1086,6 +1090,25 @@ footer a:hover {
     background: var(--black);
     border-radius: 2px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Showreelens egen sida (showreel.html) */
+.showreel-sida {
+    padding-top: 9rem;
+}
+
+.showreel-sida .section-header,
+.showreel-mer {
+    max-width: 1100px;
+}
+
+.showreel-sida .section-header {
+    margin-bottom: 2.5rem;
+}
+
+.showreel-mer {
+    margin: 0 auto;
+    color: var(--gray-light);
 }
 
 /* Egen videospelare (spelare.js) */
@@ -2018,4 +2041,572 @@ a.logo {
     .model-hint {
         display: none;
     }
+}
+
+/* ------------------------------------------------------------------
+   Rörelse (rorelse.js sätter klassen "rorelse" på <html>).
+   Utan JavaScript eller med minskad rörelse gäller bara reglerna ovan,
+   och allt syns direkt.
+   ------------------------------------------------------------------ */
+html.rorelse {
+    --ease-ut: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Startbilden: bildrutan öppnar sig från höger, rubriken kommer ur oskärpa ord för ord */
+html.rorelse .hero-image {
+    animation: rorelse-oppna 1.4s var(--ease-ut) 0.1s both;
+}
+
+html.rorelse .hero-image img,
+html.rorelse .hero-video {
+    will-change: transform;
+}
+
+@keyframes rorelse-oppna {
+    from { clip-path: inset(0 0 0 100%); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+html.rorelse .hero h1 {
+    opacity: 1;
+    animation: none;
+}
+
+html.rorelse .hero h1 .ord {
+    display: inline-block;
+    animation: rorelse-ord 1.1s var(--ease-ut) both;
+    animation-delay: calc(0.3s + var(--i, 0) * 0.11s);
+}
+
+@keyframes rorelse-ord {
+    from {
+        opacity: 0;
+        filter: blur(14px);
+        transform: translateY(0.35em) scale(1.04);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+/* Tunn linje under menyn som visar hur långt ner på sidan man är */
+.scroll-linje {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--green-bright);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+}
+
+html.rorelse nav {
+    transition: padding 0.4s var(--ease-ut), background 0.4s ease;
+}
+
+html.rorelse nav.is-scrolled {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    background: rgba(250, 250, 250, 0.96);
+}
+
+/* In-toningar: mjuk kurva och i tur och ordning (--d sätts av rorelse.js) */
+html.rorelse .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-ut), transform 1.1s var(--ease-ut);
+    transition-delay: var(--d, 0ms);
+}
+
+html.rorelse .fade-in.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Bilder och filmer: ramen vidgas och bilden landar */
+html.rorelse .r-bild.fade-in {
+    transform: none;
+    clip-path: inset(7% 7% 7% 7%);
+    transition: opacity 0.7s ease, clip-path 1.2s var(--ease-ut);
+    transition-delay: var(--d, 0ms);
+}
+
+html.rorelse .r-bild.fade-in.visible {
+    clip-path: inset(0 0 0 0);
+}
+
+html.rorelse .portfolio-item.r-bild img {
+    transform: scale(1.12);
+    transition: transform 1.4s var(--ease-ut), opacity 0.3s ease;
+    transition-delay: var(--d, 0ms);
+}
+
+html.rorelse .portfolio-item.r-bild.visible img {
+    transform: scale(1);
+}
+
+html.rorelse .portfolio-item.r-bild.visible:hover img {
+    transform: scale(1.04);
+    transition-delay: 0ms;
+    transition-duration: 0.6s;
+}
+
+/* Priserna räknas upp; siffrorna är lika breda så att inget hoppar */
+.pris-tal {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* "Från ovan": filmen syns genom bokstäverna, och när man scrollar
+   flyger man in genom O:et tills filmen fyller skärmen */
+.flyg {
+    padding: 0;
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    background: #173826;
+}
+
+.flyg-sticky {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.flyg-bild {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flyg-mask {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+.flyg-ord {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 255px;
+    letter-spacing: -8px;
+}
+
+.flyg-under {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12%;
+    text-align: center;
+    color: var(--green-bright);
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+html.rorelse .flyg {
+    height: 200vh;
+}
+
+html.rorelse .flyg-sticky {
+    position: sticky;
+    top: 0;
+}
+
+/* Processen: fyra steg på en tidslinje som fylls i när man scrollar förbi */
+@media (min-width: 1100px) {
+    .process-steps {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+    }
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3.5rem 3rem;
+    }
+}
+
+.process-step .step-number {
+    opacity: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--green-bright);
+}
+
+html.rorelse .process-steps.r-linje {
+    position: relative;
+    opacity: 1;
+    transform: none;
+}
+
+html.rorelse .process-steps.r-linje .process-step {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s var(--ease-ut), transform 1.1s var(--ease-ut);
+}
+
+html.rorelse .process-steps.r-linje.visible .process-step {
+    opacity: 1;
+    transform: none;
+}
+
+html.rorelse .process-steps.r-linje .step-number {
+    background: linear-gradient(90deg, var(--green-bright) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-position 0.9s var(--ease-ut);
+}
+
+html.rorelse .process-steps.r-linje.visible .step-number {
+    background-position: 0 0;
+}
+
+html.rorelse .process-steps.r-linje .process-step:nth-child(1) { transition-delay: 0.1s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(2) { transition-delay: 0.45s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(3) { transition-delay: 0.8s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(4) { transition-delay: 1.15s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(1) .step-number { transition-delay: 0.4s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(2) .step-number { transition-delay: 0.75s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(3) .step-number { transition-delay: 1.1s; }
+html.rorelse .process-steps.r-linje .process-step:nth-child(4) .step-number { transition-delay: 1.45s; }
+
+@media (min-width: 1100px) {
+    .process-steps {
+        position: relative;
+        padding-top: 3rem;
+    }
+
+    .process-steps::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(111, 207, 151, 0.18);
+    }
+
+    .process-step::before {
+        content: '';
+        position: absolute;
+        top: calc(-3rem - 4px);
+        left: 0;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green-bright);
+        box-shadow: 0 0 0 5px rgba(111, 207, 151, 0.15);
+    }
+
+    html.rorelse .process-steps.r-linje::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--green-bright);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 1.7s cubic-bezier(0.45, 0, 0.25, 1) 0.1s;
+    }
+
+    html.rorelse .process-steps.r-linje.visible::after {
+        transform: scaleX(1);
+    }
+
+    html.rorelse .process-steps.r-linje .process-step::before {
+        transform: scale(0);
+        transition: transform 0.6s var(--ease-ut);
+        transition-delay: inherit;
+    }
+
+    html.rorelse .process-steps.r-linje.visible .process-step::before {
+        transform: scale(1);
+    }
+}
+
+/* ------------------------------------------------------------------
+   Var jag filmar: tre rutor som spelar film när man pekar på dem
+   ------------------------------------------------------------------ */
+.platser {
+    padding-top: 2rem;
+}
+
+.rutor {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.ruta {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #0a0a0a;
+    border-radius: 2px;
+}
+
+.ruta img,
+.ruta video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ruta video {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.ruta.spelar video {
+    opacity: 1;
+}
+
+.ruta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.35) 70%, rgba(0, 0, 0, 0.72));
+    pointer-events: none;
+}
+
+.ruta-text {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+    position: absolute;
+    left: 1.75rem;
+    bottom: 1.5rem;
+    z-index: 1;
+    color: #fff;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ruta.spelar .ruta-text {
+    transform: translateY(-6px);
+}
+
+.ruta-text h3 {
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.ruta-text span {
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+    .rutor {
+        grid-template-columns: 1fr;
+    }
+
+    .ruta {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Efterarbete: före och efter med ett reglage
+   ------------------------------------------------------------------ */
+.efterarbete {
+    background: var(--accent);
+}
+
+.fore-efter {
+    --x: 50%;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 2px;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    background: #0a0a0a;
+}
+
+.fore-efter img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.fore-efter .efter {
+    clip-path: inset(0 0 0 var(--x));
+}
+
+.fe-linje {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    pointer-events: none;
+}
+
+.fe-knapp {
+    position: absolute;
+    top: 50%;
+    left: var(--x);
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--green);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.fe-knapp svg {
+    width: 22px;
+    height: 22px;
+}
+
+.fe-tagg {
+    position: absolute;
+    top: 1.25rem;
+    padding: 0.45rem 0.8rem;
+    background: rgba(10, 10, 10, 0.6);
+    color: #fff;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.fe-v { left: 1.25rem; }
+.fe-h { right: 1.25rem; }
+
+/* Reglaget syns inte men går att använda med tangentbordet */
+.fe-reglage {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fore-efter:focus-within .fe-knapp {
+    outline: 3px solid var(--green-bright);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .fe-tagg {
+        top: 0.75rem;
+        font-size: 0.7rem;
+    }
+    .fe-v { left: 0.75rem; }
+    .fe-h { right: 0.75rem; }
+}
+
+/* ------------------------------------------------------------------
+   Stort namn som krymper in i menyn (bara med rörelse påslagen)
+   ------------------------------------------------------------------ */
+.namn-sektion {
+    display: none;
+}
+
+/* Sektionen är en skärm plus scrollsträckan fram till menyn. Startbilden dras upp
+   så att den glider in under namnet medan det krymper, utan tom yta emellan. */
+html.rorelse .namn-sektion {
+    display: block;
+    position: relative;
+    height: calc(200vh - 80px);
+    height: calc(200svh - 80px);
+}
+
+html.rorelse.har-namn .hero {
+    margin-top: calc(80px - 100vh);
+    margin-top: calc(80px - 100svh);
+}
+
+.namn-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stort-namn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    font-size: 13vw;
+    white-space: nowrap;
+    transform-origin: 0 0;
+    will-change: transform;
+    opacity: 0;
+}
+
+.stort-namn.klar {
+    opacity: 1;
+}
+
+.namn-under {
+    position: absolute;
+    bottom: 10vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--gray-light);
+    font-size: 1.05rem;
+}
+
+html.rorelse.har-namn nav {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, padding 0.4s var(--ease-ut), background 0.4s ease;
+}
+
+html.rorelse.har-namn nav.syns {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+html.rorelse.har-namn nav .logo {
+    visibility: hidden;
+}
+
+/* Startbilden väntar med sin animation tills man har scrollat fram till den */
+html.rorelse.har-namn:not(.hero-igang) .hero,
+html.rorelse.har-namn:not(.hero-igang) .hero * {
+    animation-play-state: paused !important;
 }
