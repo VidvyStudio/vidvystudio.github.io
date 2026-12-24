@@ -25,7 +25,10 @@
     <nav>
         <div class="container">
             <a class="logo" href="/">Vidvy Studio</a>
-            <ul class="nav-links">
+            <button class="meny-knapp" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="meny">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="meny">
                 <li><a href="/#tjanster">Tjänster</a></li>
                 <li><a href="/#priser">Priser</a></li>
                 <li><a href="/#arbeten">Arbeten</a></li>
@@ -41,7 +44,7 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-eyebrow">Flygfoto för mäklare i Stockholm</div>
-            <h1>Flygfoto till<br>bostadsannonsen</h1>
+            <h1 class="h1-lang">Flygfoto till<br>bostadsannonsen</h1>
             <p class="hero-description">
                 Bilder och film från luften som visar huset, tomten och området runt omkring. Till annonsen, objektsbeskrivningen och sociala medier.
             </p>
@@ -63,7 +66,7 @@
             <h2 class="section-title">Huset, tomten och läget</h2>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid tre-kort">
             <article class="service-card fade-in">
                 <div class="service-media">
                     <img src="galleri-villa-pa-berget-liten.jpg" alt="Villa på en bergssluttning med trädgård och terrasser" loading="lazy" width="1200" height="900">
@@ -473,5 +476,6 @@
             });
         })();
     </script>
+    <script src="meny.js" defer></script>
 </body>
 </html>
