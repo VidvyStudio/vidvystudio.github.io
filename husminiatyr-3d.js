@@ -1,5 +1,7 @@
-// 3D-visning av exempelmodellen på husminiatyrsidan.
+// 3D-visning av exempelmodellen på husminiatyrsidan och av kundens modell på
+// leveranssidorna (leverans/_verktyg/ny_leverans.py, status "modell").
 // three.js laddas först när besökaren klickar, så sidan blir inte tyngre för andra.
+// På leveranssidorna ligger modellen i sidan (#modell-data) och startar direkt.
 (function () {
     'use strict';
 
@@ -130,6 +132,22 @@
     var canvas = wrap.querySelector('canvas');
     var tools = wrap.querySelector('.model-tools');
     var hint = wrap.querySelector('.model-hint');
+    var bas = wrap.dataset.bas || '';
+    var inbyggd = document.getElementById('modell-data');
+
+    // Modellen i sidan är gzippad JSON i base64
+    function packaUpp(s) {
+        var strom = new Blob([b64(s.trim())]).stream().pipeThrough(new DecompressionStream('gzip'));
+        return new Response(strom).json();
+    }
+
+    function hamta() {
+        if (inbyggd) return Promise.resolve(inbyggd.textContent).then(packaUpp);
+        return fetch(wrap.dataset.model).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+        });
+    }
 
     function loadScript(src) {
         return new Promise(function (resolve, reject) {
@@ -147,12 +165,9 @@
         started = true;
         startBtn.disabled = true;
         startBtn.querySelector('span').textContent = 'Laddar modellen...';
-        var dataP = fetch(wrap.dataset.model).then(function (r) {
-            if (!r.ok) throw new Error(r.status);
-            return r.json();
-        });
-        loadScript('vendor/three/three.min.js')
-            .then(function () { return loadScript('vendor/three/OrbitControls.js'); })
+        var dataP = hamta();
+        loadScript(bas + 'vendor/three/three.min.js')
+            .then(function () { return loadScript(bas + 'vendor/three/OrbitControls.js'); })
             .then(function () { return dataP; })
             .then(show)
             .catch(function () {
@@ -251,4 +266,5 @@
     }
 
     startBtn.addEventListener('click', start);
+    if (wrap.hasAttribute('data-autostart')) start();
 })();

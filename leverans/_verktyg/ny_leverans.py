@@ -13,7 +13,14 @@ kund.json (exempel finns i leverans/_verktyg/exempel.json):
     datumrad     T.ex. "Filmat 12 augusti 2026 · Levererat 17 november 2026".
     namn         Kontaktpersonens förnamn, används i hälsningen (valfritt).
     halsning     Egen hälsning i stället för standardtexten (valfritt).
-    status       "klar" eller "forhandsversion".
+    status       "klar", "forhandsversion" eller "modell" (husminiatyr som kunden
+                 vrider på i 3D och godkänner före utskrift, se exempel-modell.json).
+    modell       Bara vid status "modell". Antingen {"fil": "hus.3mf", "farger":
+                 {"delens namn": "#hex"}} eller {"delar": [{"fil": "tak.stl", "farg":
+                 "#hex"}]}. Filer från Bambu Studio har redan färger. "vinkel" och
+                 "hojd" (grader) väljer startvyn. Sökvägar räknas från kund.json.
+                 Modellen krypteras tillsammans med sidan.
+    fakta        Extra punkter överst i "Bra att veta" vid status "modell" (valfritt).
     media        Lista med {"typ": "video"|"bild", "src": ..., "poster": ..., "titel": ...}.
                  En lokal fil kopieras in i sidans mapp. Håll videor små
                  (under ca 50 MB), de ligger i hemsidans lagring.
@@ -39,6 +46,9 @@ import tempfile
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
+
+sys.dont_write_bytecode = True  # ingen __pycache__ i repot
+from modell import las_modell  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 LEVERANS = REPO / "leverans"
@@ -124,7 +134,42 @@ def media_html(media, mapp):
     return "\n".join(delar)
 
 
+def modell_html(cfg, bas):
+    m = cfg["modell"]
+    data = las_modell(m, bas)
+    return (
+        '        <div class="lev-media model-viewer" id="model-viewer" data-bas="/" data-autostart '
+        f'data-az="{float(m.get("vinkel", 205)):g}" data-el="{float(m.get("hojd", 34)):g}">\n'
+        '            <canvas role="img" aria-label="3D-modell av huset som går att snurra"></canvas>\n'
+        '            <button type="button" class="model-start"><span>Visa modellen i 3D</span></button>\n'
+        '            <p class="model-hint">Dra för att snurra</p>\n'
+        '            <div class="model-tools" hidden>\n'
+        '                <button type="button" data-zoom="in" aria-label="Zooma in">+</button>\n'
+        '                <button type="button" data-zoom="out" aria-label="Zooma ut">&minus;</button>\n'
+        '                <button type="button" class="is-text" data-zoom="reset">Återställ</button>\n'
+        "            </div>\n"
+        "        </div>\n"
+        f'        <script type="text/plain" id="modell-data">{data}</script>\n'
+        '        <script src="/husminiatyr-3d.js"></script>'
+    )
+
+
 def huvudruta(cfg):
+    if cfg["status"] == "modell":
+        ok = quote(f"Godkänd modell: {cfg['rubrik']}")
+        ok_text = quote("Hej! Jag godkänner 3D-modellen, så den kan skrivas ut.")
+        andra = quote(f"Ändringar: {cfg['rubrik']}")
+        return (
+            '            <section class="lev-card is-main" aria-labelledby="nasta-steg">\n'
+            '                <h2 id="nasta-steg">Vad händer nu</h2>\n'
+            "                <p>Snurra på modellen och titta på alla sidor. Ser den bra ut godkänner du den, "
+            "och då skickar jag fakturan. Jag börjar skriva ut när den är betald.</p>\n"
+            f'                <a class="lev-button lev-button-gap" href="mailto:kontakt@vidvystudio.se?subject={ok}&amp;body={ok_text}">'
+            f"{MEJL_IKON}Godkänn modellen</a>\n"
+            f'                <p class="lev-note">Vill du ändra något? <a href="mailto:kontakt@vidvystudio.se?subject={andra}">'
+            "Skriv vad och var på huset</a>. En ändringsrunda ingår.</p>\n"
+            "            </section>"
+        )
     if cfg["status"] == "forhandsversion":
         amne = quote(f"Ändringar: {cfg['rubrik']}")
         return (
@@ -164,7 +209,14 @@ def huvudruta(cfg):
 
 
 def fakta(cfg):
-    if cfg["status"] == "forhandsversion":
+    if cfg["status"] == "modell":
+        punkter = [e(p) for p in cfg.get("fakta", [])] + [
+            "Modellen är en förenkling i liten skala, så små detaljer kan saknas.",
+            "Färgerna på skärmen kan skilja sig lite från plasten.",
+            "Tunna linjer från utskriften syns på nära håll. De syns inte här.",
+            'Mer om beställningen står i <a href="/villkor.html#husminiatyrer">villkoren</a>.',
+        ]
+    elif cfg["status"] == "forhandsversion":
         punkter = [
             "Förhandsversionen har vattenmärke.",
             "En ändringsrunda ingår. Skriv gärna allt du vill ändra i samma mejl.",
@@ -189,25 +241,31 @@ def halsning(cfg):
     hej = f"Hej {cfg['namn']}!" if cfg.get("namn") else "Hej!"
     if cfg["status"] == "forhandsversion":
         return f"{e(hej)} Här är förhandsversionen. Titta igenom den och säg till om du vill ändra något."
+    if cfg["status"] == "modell":
+        return f"{e(hej)} Så här blir modellen av huset. Dra i den för att se den från alla håll."
     if cfg.get("media"):
         return f"{e(hej)} Här är den färdiga filmen. Du kan titta på den här och ladda ner originalfilerna nedan."
     return f"{e(hej)} Här är filerna från uppdraget. Du laddar ner dem nedan."
 
 
-def bygg_sida(cfg, mapp):
+def bygg_sida(cfg, mapp, bas=Path(".")):
+    modell = cfg["status"] == "modell"
     status = (
+        '<span class="lev-status is-preview">Väntar på ditt godkännande</span>'
+        if modell
+        else
         '<span class="lev-status is-preview">Förhandsversion</span>'
         if cfg["status"] == "forhandsversion"
         else '<span class="lev-status">Klar att ladda ner</span>'
     )
     ersatt = {
         "{{SIDTITEL}}": e(cfg["rubrik"]),
-        "{{OVERRAD}}": e(f"Leverans till {cfg['kund']}"),
+        "{{OVERRAD}}": e(f"{'Husminiatyr' if modell else 'Leverans'} till {cfg['kund']}"),
         "{{RUBRIK}}": e(cfg["rubrik"]),
         "{{DATUMRAD}}": e(cfg.get("datumrad", "")),
         "{{STATUS}}": status,
         "{{HALSNING}}": halsning(cfg),
-        "{{MEDIA}}": media_html(cfg.get("media", []), mapp),
+        "{{MEDIA}}": modell_html(cfg, bas) if modell else media_html(cfg.get("media", []), mapp),
         "{{HUVUDRUTA}}": huvudruta(cfg),
         "{{FAKTA}}": fakta(cfg),
         "{{OMDOME}}": omdome(cfg),
@@ -288,8 +346,10 @@ def main():
     for falt in ("kund", "rubrik", "status"):
         if falt not in cfg:
             sys.exit(f"Saknar fältet {falt} i {args.config}")
-    if cfg["status"] not in ("klar", "forhandsversion"):
-        sys.exit('status ska vara "klar" eller "forhandsversion"')
+    if cfg["status"] not in ("klar", "forhandsversion", "modell"):
+        sys.exit('status ska vara "klar", "forhandsversion" eller "modell"')
+    if cfg["status"] == "modell" and not cfg.get("modell"):
+        sys.exit('Status modell kräver fältet "modell"')
     if cfg["status"] == "klar" and not cfg.get("nedladdning", {}).get("url"):
         sys.exit("Status klar kräver nedladdning.url")
 
@@ -297,7 +357,7 @@ def main():
     mapp = LEVERANS / adress
     mapp.mkdir(parents=True, exist_ok=True)
 
-    okrypterad = bygg_sida(cfg, mapp)
+    okrypterad = bygg_sida(cfg, mapp, Path(args.config).resolve().parent)
     losenord = args.losenord or nytt_losenord()
     direkt = kryptera(okrypterad, mapp, losenord, cfg["rubrik"])
 

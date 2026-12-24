@@ -1,0 +1,17 @@
+{
+    "kund": "Exempelkund",
+    "slug": "exempel-modell",
+    "rubrik": "Ditt hus i miniatyr",
+    "datumrad": "3D-modell klar 24 december 2026",
+    "namn": "Anna",
+    "status": "modell",
+    "modell": {
+        "fil": "hus.3mf",
+        "farger": {
+            "Mörkgrå (glas, text, stammar)": "#292b30"
+        },
+        "vinkel": 205,
+        "hojd": 34
+    },
+    "fakta": ["Paket: Bas", "Storlek: cirka 18 × 18 cm"]
+}
