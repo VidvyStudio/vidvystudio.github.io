@@ -460,4 +460,10 @@ main a.lev-button.lev-button-green {
     .lev-media.model-viewer {
         aspect-ratio: 4 / 5;
     }
+
+    /* Knapparna tar hela nederkanten, så texten får ligga överst */
+    .model-hint {
+        top: 1.25rem;
+        bottom: auto;
+    }
 }
