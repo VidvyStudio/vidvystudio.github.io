@@ -455,6 +455,206 @@ main a.lev-button.lev-button-green {
     background: var(--accent);
 }
 
+/* Kommentarer på modellen (modell-kommentarer.js) */
+.model-pins {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.model-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(10, 10, 10, 0.35);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.model-pin.is-behind {
+    opacity: 0.35;
+}
+
+.model-pin.is-open {
+    z-index: 1;
+    background: var(--black);
+}
+
+.model-editor {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    width: min(22rem, calc(100% - 2rem));
+    padding: 1rem;
+    background: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(10, 10, 10, 0.2);
+}
+
+.model-editor.is-top {
+    top: 1rem;
+    bottom: auto;
+}
+
+.model-editor[hidden],
+.kom-ruta [hidden] {
+    display: none;
+}
+
+.model-editor label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.model-editor textarea {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(45, 95, 63, 0.35);
+    border-radius: 2px;
+    background: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.45;
+    resize: none;
+}
+
+.model-editor div {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.model-editor button,
+.kom-hela {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid rgba(45, 95, 63, 0.3);
+    border-radius: 2px;
+    background: #FFFFFF;
+    color: var(--green);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.model-editor button.is-save {
+    background: var(--green);
+    color: #FFFFFF;
+}
+
+.model-editor [data-gor="ta-bort"] {
+    margin-left: auto;
+}
+
+.model-pin:focus-visible,
+.model-editor :focus-visible,
+.kom-ruta button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.model-viewer.is-editing .model-hint,
+.model-viewer.is-last .model-hint {
+    display: none;
+}
+
+.kom-ruta {
+    margin-top: 1.5rem;
+    scroll-margin-top: 6rem;
+}
+
+main .kom-lista {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(45, 95, 63, 0.14);
+}
+
+main .kom-lista li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid rgba(45, 95, 63, 0.14);
+}
+
+.kom-lista button {
+    display: flex;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 0.9rem 0;
+    border: 0;
+    background: none;
+    color: var(--black);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.kom-nr {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+}
+
+.kom-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.kom-text small {
+    display: block;
+    color: var(--gray-light);
+}
+
+.kom-knappar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.kom-knappar .lev-button {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.kom-hela {
+    padding: 0 1.4rem;
+}
+
+.kom-knappar button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.kom-status:not(:empty) {
+    margin: 1.25rem 0 0;
+    font-weight: 600;
+}
+
 /* På mobil blir 16:9 för lågt för att vrida på en modell */
 @media (max-width: 640px) {
     .lev-media.model-viewer {
@@ -464,6 +664,12 @@ main a.lev-button.lev-button-green {
     /* Knapparna tar hela nederkanten, så texten får ligga överst */
     .model-hint {
         top: 1.25rem;
+        right: 1.5rem;
         bottom: auto;
+    }
+
+    .kom-hela {
+        width: 100%;
+        min-height: 52px;
     }
 }

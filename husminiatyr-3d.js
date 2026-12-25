@@ -117,7 +117,7 @@
 
         return {
             T: T, renderer: renderer, scene: scene, camera: camera,
-            center: center, radius: radius,
+            center: center, radius: radius, holder: holder,
             setView: setView, resize: resize, fitDist: fitDist,
             render: function () { renderer.render(scene, camera); }
         };
@@ -205,11 +205,12 @@
         v.setView(az, el, 1.02);
         controls.update();
 
-        var visible = true, raf = 0;
+        var visible = true, raf = 0, varjeBild = [];
         function loop() {
             raf = 0;
             if (!visible) return;
             controls.update();
+            varjeBild.forEach(function (f) { f(); });
             v.render();
             raf = requestAnimationFrame(loop);
         }
@@ -262,6 +263,10 @@
         v.render();
         wrap.classList.add('is-live');
         tools.hidden = false;
+        // leverans/modell-kommentarer.js lägger kundens kommentarer på modellen
+        wrap.dispatchEvent(new CustomEvent('modell-klar', { detail: {
+            vy: v, controls: controls, varjeBild: function (f) { varjeBild.push(f); }
+        } }));
         kick();
     }
 

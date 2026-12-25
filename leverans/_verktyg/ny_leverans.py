@@ -61,6 +61,10 @@ STATICRYPT = "staticrypt@3.5.4"
 # Google-företagsprofilen ("Be om omdömen"). Tom = ingen omdömesruta.
 OMDOME_URL = ""
 
+# Kommentarer på 3D-modellen skickas som hemsidans formulär och kommer till
+# kontakt@vidvystudio.se. Nyckeln är publik, den står även i formulären.
+WEB3FORMS_NYCKEL = "bc8ef6cd-d827-45f1-a691-2eb28f411efa"
+
 # Utan tecken som är lätta att blanda ihop (0/o, 1/l/i).
 TECKEN = "abcdefghjkmnpqrstuvwxyz23456789"
 
@@ -137,19 +141,45 @@ def media_html(media, mapp):
 def modell_html(cfg, bas):
     m = cfg["modell"]
     data = las_modell(m, bas)
+    amne = f"Kommentarer på 3D-modellen: {cfg['kund']}, {cfg['rubrik']}"
     return (
         '        <div class="lev-media model-viewer" id="model-viewer" data-bas="/" data-autostart '
         f'data-az="{float(m.get("vinkel", 205)):g}" data-el="{float(m.get("hojd", 34)):g}">\n'
         '            <canvas role="img" aria-label="3D-modell av huset som går att snurra"></canvas>\n'
         '            <button type="button" class="model-start"><span>Visa modellen i 3D</span></button>\n'
-        '            <p class="model-hint">Dra för att snurra</p>\n'
+        '            <p class="model-hint">Dra för att snurra, tryck för att kommentera</p>\n'
+        '            <div class="model-pins"></div>\n'
         '            <div class="model-tools" hidden>\n'
         '                <button type="button" data-zoom="in" aria-label="Zooma in">+</button>\n'
         '                <button type="button" data-zoom="out" aria-label="Zooma ut">&minus;</button>\n'
         '                <button type="button" class="is-text" data-zoom="reset">Återställ</button>\n'
         "            </div>\n"
+        '            <form class="model-editor" hidden>\n'
+        '                <label for="kom-falt">Vad ska ändras här?</label>\n'
+        '                <textarea id="kom-falt" rows="3" maxlength="1000" placeholder="T.ex. fönstret ska vara vitt"></textarea>\n'
+        '                <div>\n'
+        '                    <button type="submit" class="is-save">Spara</button>\n'
+        '                    <button type="button" data-gor="avbryt">Avbryt</button>\n'
+        '                    <button type="button" data-gor="ta-bort" hidden>Ta bort</button>\n'
+        "                </div>\n"
+        "            </form>\n"
         "        </div>\n"
+        '        <section class="lev-card kom-ruta" id="kommentarer" aria-labelledby="kom-rubrik" '
+        f'data-nyckel="{WEB3FORMS_NYCKEL}" data-amne="{e(amne)}">\n'
+        '            <h2 id="kom-rubrik">Kommentarer</h2>\n'
+        '            <p class="kom-intro">Vill du ändra något? Tryck på stället på huset och skriv vad. '
+        'Skicka när du är klar. Kommentarerna går via Web3Forms till min mejl, mer om det i '
+        '<a href="/integritetspolicy.html">integritetspolicyn</a>.</p>\n'
+        '            <ol class="kom-lista" hidden></ol>\n'
+        '            <div class="kom-knappar">\n'
+        '                <button type="button" class="lev-button lev-button-green" data-gor="skicka" hidden>Skicka</button>\n'
+        '                <button type="button" class="kom-hela" data-gor="hela">Kommentera hela modellen</button>\n'
+        "            </div>\n"
+        '            <p class="kom-status" role="status"></p>\n'
+        "        </section>\n"
         f'        <script type="text/plain" id="modell-data">{data}</script>\n'
+        # Kommentarerna laddas först, de väntar på att modellen blir klar
+        '        <script src="/leverans/modell-kommentarer.js"></script>\n'
         '        <script src="/husminiatyr-3d.js"></script>'
     )
 
@@ -158,7 +188,6 @@ def huvudruta(cfg):
     if cfg["status"] == "modell":
         ok = quote(f"Godkänd modell: {cfg['rubrik']}")
         ok_text = quote("Hej! Jag godkänner 3D-modellen, så den kan skrivas ut.")
-        andra = quote(f"Ändringar: {cfg['rubrik']}")
         return (
             '            <section class="lev-card is-main" aria-labelledby="nasta-steg">\n'
             '                <h2 id="nasta-steg">Vad händer nu</h2>\n'
@@ -166,8 +195,8 @@ def huvudruta(cfg):
             "och då skickar jag fakturan. Jag börjar skriva ut när den är betald.</p>\n"
             f'                <a class="lev-button lev-button-gap" href="mailto:kontakt@vidvystudio.se?subject={ok}&amp;body={ok_text}">'
             f"{MEJL_IKON}Godkänn modellen</a>\n"
-            f'                <p class="lev-note">Vill du ändra något? <a href="mailto:kontakt@vidvystudio.se?subject={andra}">'
-            "Skriv vad och var på huset</a>. En ändringsrunda ingår.</p>\n"
+            '                <p class="lev-note">Vill du ändra något? <a href="#kommentarer">'
+            "Skriv en kommentar på modellen</a>. En ändringsrunda ingår.</p>\n"
             "            </section>"
         )
     if cfg["status"] == "forhandsversion":
