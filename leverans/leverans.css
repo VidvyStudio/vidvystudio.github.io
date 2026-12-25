@@ -322,3 +322,354 @@ main a.lev-button.lev-button-green {
         width: 100%;
     }
 }
+
+/* 3D-visaren på sidor med status "modell". Samma regler som i stil.css, som inte laddas här. */
+.lev-media.model-viewer {
+    position: relative;
+    background: #DDDEDB;
+}
+
+.model-viewer canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: opacity 0.6s ease;
+}
+
+.model-viewer canvas {
+    opacity: 0;
+    cursor: grab;
+}
+
+.model-viewer canvas:active {
+    cursor: grabbing;
+}
+
+.model-viewer.is-live canvas {
+    opacity: 1;
+}
+
+.model-start {
+    white-space: nowrap;
+    position: absolute;
+    left: 50%;
+    bottom: 2rem;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.6rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--green);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(10, 10, 10, 0.15);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.model-start svg {
+    width: 20px;
+    height: 20px;
+}
+
+.model-start:hover {
+    background: var(--green-light);
+}
+
+.model-start:disabled {
+    cursor: wait;
+    background: var(--green-light);
+}
+
+.model-start:focus-visible,
+.model-tools button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+.model-viewer.is-live .model-start {
+    display: none;
+}
+
+.model-hint {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.25rem;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.model-viewer.is-live .model-hint {
+    opacity: 1;
+}
+
+.model-viewer.is-live .model-hint.is-hidden {
+    opacity: 0;
+}
+
+.model-tools {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.model-tools[hidden] {
+    display: none;
+}
+
+.model-tools button {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid rgba(45, 95, 63, 0.2);
+    border-radius: 2px;
+    background: var(--white);
+    color: var(--green);
+    font: inherit;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.model-tools button.is-text {
+    font-size: 0.9rem;
+}
+
+.model-tools button:hover {
+    background: var(--accent);
+}
+
+/* Kommentarer på modellen (modell-kommentarer.js) */
+.model-pins {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.model-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(10, 10, 10, 0.35);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.model-pin.is-behind {
+    opacity: 0.35;
+}
+
+.model-pin.is-open {
+    z-index: 1;
+    background: var(--black);
+}
+
+.model-editor {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    width: min(22rem, calc(100% - 2rem));
+    padding: 1rem;
+    background: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(10, 10, 10, 0.2);
+}
+
+.model-editor.is-top {
+    top: 1rem;
+    bottom: auto;
+}
+
+.model-editor[hidden],
+.kom-ruta [hidden] {
+    display: none;
+}
+
+.model-editor label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.model-editor textarea {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(45, 95, 63, 0.35);
+    border-radius: 2px;
+    background: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.45;
+    resize: none;
+}
+
+.model-editor div {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.model-editor button,
+.kom-hela {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid rgba(45, 95, 63, 0.3);
+    border-radius: 2px;
+    background: #FFFFFF;
+    color: var(--green);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.model-editor button.is-save {
+    background: var(--green);
+    color: #FFFFFF;
+}
+
+.model-editor [data-gor="ta-bort"] {
+    margin-left: auto;
+}
+
+.model-pin:focus-visible,
+.model-editor :focus-visible,
+.kom-ruta button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.model-viewer.is-editing .model-hint,
+.model-viewer.is-last .model-hint {
+    display: none;
+}
+
+.kom-ruta {
+    margin-top: 1.5rem;
+    scroll-margin-top: 6rem;
+}
+
+main .kom-lista {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(45, 95, 63, 0.14);
+}
+
+main .kom-lista li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid rgba(45, 95, 63, 0.14);
+}
+
+.kom-lista button {
+    display: flex;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 0.9rem 0;
+    border: 0;
+    background: none;
+    color: var(--black);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.kom-nr {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+}
+
+.kom-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.kom-text small {
+    display: block;
+    color: var(--gray-light);
+}
+
+.kom-knappar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.kom-knappar .lev-button {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.kom-hela {
+    padding: 0 1.4rem;
+}
+
+.kom-knappar button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.kom-status:not(:empty) {
+    margin: 1.25rem 0 0;
+    font-weight: 600;
+}
+
+/* På mobil blir 16:9 för lågt för att vrida på en modell */
+@media (max-width: 640px) {
+    .lev-media.model-viewer {
+        aspect-ratio: 4 / 5;
+    }
+
+    /* Knapparna tar hela nederkanten, så texten får ligga överst */
+    .model-hint {
+        top: 1.25rem;
+        right: 1.5rem;
+        bottom: auto;
+    }
+
+    .kom-hela {
+        width: 100%;
+        min-height: 52px;
+    }
+}
