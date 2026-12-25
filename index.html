@@ -72,7 +72,10 @@
     <nav>
         <div class="container">
             <div class="logo">Vidvy Studio</div>
-            <ul class="nav-links">
+            <button class="meny-knapp" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="meny">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="meny">
                 <li><a href="#tjanster">Tjänster</a></li>
                 <li><a href="#priser">Priser</a></li>
                 <li><a href="#arbeten">Arbeten</a></li>
@@ -178,14 +181,15 @@
                 <ul class="service-features">
                     <li>Filmar platsen före eller under</li>
                     <li>Redigerade klipp levereras</li>
-                    <li>EASA-registrerad operatör</li>
+                    <li>Registrerad drönaroperatör</li>
                 </ul>
                 <a class="service-link" href="brollop.html">Läs mer om bröllop</a>
             </article>
 
             <article class="service-card fade-in">
                 <div class="service-media">
-                    <img src="husminiatyr-exempel-villa.jpg" alt="3D-utskriven modell av en vit villa med trädgård på ett ekbord" loading="lazy" width="1600" height="1200">
+                    <img src="husminiatyr-exempel-villa.jpg" alt="Rendering av en modell av en vit villa med trädgård på ett ekbord" loading="lazy" width="1600" height="1200">
+                    <span class="model-label">Rendering</span>
                 </div>
                 <h3>Husminiatyrer</h3>
                 <p>En 3D-utskriven modell av ditt hus, byggd från kartor och bilder eller från en drönarflygning runt huset.</p>
@@ -572,7 +576,7 @@
                 </div>
                 <div class="about-detail">
                     <h4>Certifiering</h4>
-                    <p>EASA-registrerad operatör med alla nödvändiga tillstånd för kommersiell drönarvideografi.</p>
+                    <p>Registrerad drönaroperatör hos Transportstyrelsen, med alla nödvändiga tillstånd för kommersiell drönarvideografi.</p>
                 </div>
             </div>
         </div>
@@ -871,5 +875,6 @@
     </script>
     <script src="rorelse.js" defer></script>
     <script src="spelare.js" defer></script>
+    <script src="meny.js" defer></script>
 </body>
 </html>

@@ -25,7 +25,10 @@
     <nav>
         <div class="container">
             <a class="logo" href="/">Vidvy Studio</a>
-            <ul class="nav-links">
+            <button class="meny-knapp" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="meny">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="meny">
                 <li><a href="/#tjanster">Tjänster</a></li>
                 <li><a href="/#priser">Priser</a></li>
                 <li><a href="/#arbeten">Arbeten</a></li>
@@ -63,7 +66,7 @@
             <h2 class="section-title">Film och bilder som visar vad ni gör</h2>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid tre-kort">
             <article class="service-card fade-in">
                 <div class="service-media">
                     <img src="galleri-skargardsbat-liten.jpg" alt="Skärgårdsbåt lämnar kölvatten förbi en fästningsmur" loading="lazy" width="1200" height="900">
@@ -485,5 +488,6 @@
         })();
     </script>
     <script src="spelare.js" defer></script>
+    <script src="meny.js" defer></script>
 </body>
 </html>
